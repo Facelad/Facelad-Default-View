@@ -1,0 +1,55 @@
+# Dependabot de Facelad-Default-View (default.facelad.com). Todo entra por
+# `main`, la única rama: mergear un PR despliega el sitio en GitHub Pages.
+#
+# SEGURIDAD. Los bloques con open-pull-requests-limit: 0 apagan las
+# actualizaciones de versión rutinarias pero mantienen vivas las de seguridad,
+# que no cuentan contra ese límite. Para que existan, "Dependabot security
+# updates" tiene que estar habilitado en Settings > Code security.
+#
+# VERSIONES. Solo para GitHub Actions y una vez por trimestre: las actions van
+# fijadas por SHA y sin este bloque el pin envejecería sin aviso. Dependabot
+# entiende el par SHA + comentario `# vX.Y.Z` y actualiza los dos. El sitio
+# (Astro) no recibe PR de versiones: se actualiza a mano.
+#
+# `cooldown` de 7 días: la misma regla del resto del herramental de Facelad,
+# no adoptar nada publicado hace menos de una semana.
+version: 2
+updates:
+  # 1. npm - SEGURIDAD (no tocar: límite 0)
+  - package-ecosystem: 'npm'
+    directory: '/'
+    schedule:
+      interval: 'monthly'
+      time: '09:00'
+      timezone: 'America/Santiago'
+    open-pull-requests-limit: 0
+    commit-message:
+      prefix: 'fix(deps)'
+
+  # 2. github-actions - SEGURIDAD (no tocar: límite 0)
+  - package-ecosystem: 'github-actions'
+    directory: '/'
+    schedule:
+      interval: 'monthly'
+      time: '09:00'
+      timezone: 'America/Santiago'
+    open-pull-requests-limit: 0
+    commit-message:
+      prefix: 'fix(ci)'
+
+  # 3. github-actions - VERSIONES
+  - package-ecosystem: 'github-actions'
+    directory: '/'
+    schedule:
+      interval: 'quarterly'
+      time: '09:00'
+      timezone: 'America/Santiago'
+    open-pull-requests-limit: 1
+    cooldown:
+      default-days: 7
+    commit-message:
+      prefix: 'chore(ci)'
+    groups:
+      actions:
+        patterns:
+          - '*'
